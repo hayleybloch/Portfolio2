@@ -184,7 +184,7 @@ function AboutSubView(params: SubViewParams) {
   }
 
   return (<>
-    <div data-subpage className={styles['subpage']}>
+    <div data-subpage className={`${styles['subpage']} ${params.needsMobileView ? styles['mobile-subpage'] : ''}`}>
       { SubViewNavigation(params) }
       <div data-subpage-content className={styles['subpage-content']}>
         { RenderEnglishContent() }
@@ -334,7 +334,7 @@ function ExperienceSubView(params: SubViewParams) {
 
   return (
     <>
-      <div data-subpage className={styles["subpage"]}>
+      <div data-subpage className={`${styles["subpage"]} ${params.needsMobileView ? styles['mobile-subpage'] : ''}`}>
         {SubViewNavigation(params)}
         <div data-subpage-content className={`${styles["subpage-content"]} ${styles["experience-content"]}`}>
           <h1 className={styles["page-h1"]}>{t("about.navigation.experience")}</h1>
