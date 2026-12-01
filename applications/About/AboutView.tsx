@@ -4,7 +4,7 @@ import styles from './AboutView.module.css';
 import { BaseApplicationManager } from '../ApplicationManager';
 import { useTranslation } from 'next-i18next';
 import { TFunction } from 'i18next';
-import { ProjectAnimatronicHead, ProjectWoodenRecordPlayer, ProjectFlameThrowerGlove, ProjectRockPaperScissorsHand, ProjectTTrexRobot, ProjectPottery } from './Projects';
+import { ProjectAnimatronicHead, ProjectWoodenRecordPlayer, ProjectFlameThrowerGlove, ProjectRockPaperScissorsHand, ProjectTTrexRobot, ProjectArtworks, ProjectPottery } from './Projects';
 import getPublicPath from '@/lib/getPublicPath';
 import { ScreenResolution } from '@/apis/Screen/ScreenService';
 
@@ -20,6 +20,7 @@ type SubView = (
   'project-rock-paper-scissors' |
   'project-t-trex-robot' |
   'project-pottery' |
+  'project-artworks' |
   'contact'
 );
 
@@ -567,6 +568,7 @@ function ProjectsSubView(params: SubViewParams) {
           {ProjectButton('Flame Thrower Glove', 'project-flame-thrower', '/icons/icons8-flame-48.png')}
           {ProjectButton('Rock-Paper-Scissors Hand', 'project-rock-paper-scissors', '/icons/icons8-hand-peace-50.png')}
           {ProjectButton('T-TREX Robot', 'project-t-trex-robot', '/icons/icons8-dinosaur-80.png')}
+          {ProjectButton('For Fun: Artworks', 'project-artworks', '/icons/project-paintboy.png')}
           {ProjectButton('For Fun: Pottery & Ceramics', 'project-pottery', '/icons/icons8-pottery-48.png')}
         </div>
       </div>
@@ -587,6 +589,7 @@ function RenderSubView(view: SubView, params: SubViewParams, animatronicHeadVers
     case 'project-rock-paper-scissors': return ProjectRockPaperScissorsHand(params);
     case 'project-t-trex-robot': return ProjectTTrexRobot(params);
     case 'project-pottery': return ProjectPottery(params);
+    case 'project-artworks': return ProjectArtworks(params);
   }
   
   return <></>;

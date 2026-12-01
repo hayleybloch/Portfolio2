@@ -356,9 +356,9 @@ function AnimatronicHeadV2Content() {
       </p>
 
       <ProjectImage 
-        src="images/AnimatronicHead/headv2.0.jpg" 
-        alt="Version 2 head front view"
-        caption="Version 2 animatronic head - front view"
+        src="images/AnimatronicHead/headv2.1.jpg" 
+        alt="Version 2 head side view"
+        caption="Version 2 head - side profile"
       />
 
       <ProjectImage 
@@ -369,29 +369,9 @@ function AnimatronicHeadV2Content() {
       />
 
       <ProjectImage 
-        src="images/AnimatronicHead/headv2.1.jpg" 
-        alt="Version 2 head side view"
-        caption="Version 2 head - side profile"
-      />
-
-      <ProjectImage 
-        src="images/AnimatronicHead/headv2vid2.1.mp4" 
-        alt="Version 2 expression demonstration"
-        caption="Expression and movement capabilities"
-        isVideo
-      />
-
-      <ProjectImage 
-        src="images/AnimatronicHead/headv2.2.jpg" 
-        alt="Version 2 head detail"
-        caption="Version 2 mechanical detail"
-      />
-
-      <ProjectImage 
-        src="images/AnimatronicHead/headv2vid2.2.mp4" 
-        alt="Version 2 presentation sync"
-        caption="Synchronized with class presentation"
-        isVideo
+        src="images/AnimatronicHead/headv2.0.jpg" 
+        alt="Version 2 head front view"
+        caption="Version 2 animatronic head - front view"
       />
 
       <ProjectImage 
