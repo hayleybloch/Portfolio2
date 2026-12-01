@@ -13,6 +13,7 @@ type SubView = (
   'about' |
   'experience' |
   'projects' |
+  'research' |
   'project-animatronic-head' |
   'project-record-player' |
   'project-flame-thrower' |
@@ -62,6 +63,7 @@ function HomeSubView(params: SubViewParams) {
         <button className={`${styles['home-button']} system-button ${mobileClass}`} onClick={() => params.changeParent('about')}>{t("about.navigation.about")}</button>
         <button className={`${styles['home-button']} system-button ${mobileClass}`} onClick={() => params.changeParent('experience')}>{t("about.navigation.experience")}</button>
         <button className={`${styles['home-button']} system-button ${mobileClass}`} onClick={() => params.changeParent('projects')}>{t("about.navigation.projects")}</button>
+        <button className={`${styles['home-button']} system-button ${mobileClass}`} onClick={() => params.changeParent('research')}>MIT Research</button>
         <button className={`${styles['home-button']} system-button ${mobileClass}`} onClick={() => params.changeParent('contact')}>{t("about.navigation.contact")}</button>
       </div>
     </div>
@@ -85,6 +87,7 @@ export function SubViewNavigation(params: SubViewParams) {
         <button className='system-button' onClick={() => params.changeParent('about')}>{t("about.navigation.about")}</button>
         <button className='system-button' onClick={() => params.changeParent('experience')}>{t("about.navigation.experience")}</button>
         <button className='system-button' onClick={() => params.changeParent('projects')}>{t("about.navigation.projects")}</button>
+        <button className='system-button' onClick={() => params.changeParent('research')}>MIT Research</button>
         <button className='system-button' onClick={() => params.changeParent('contact')}>{t("about.navigation.contact")}</button>
       </div>
     </div>
@@ -388,7 +391,152 @@ function ExperienceSubView(params: SubViewParams) {
   );
 }
 
-export { ExperienceSubView };
+function ResearchSubView(params: SubViewParams) {
+  return (
+    <>
+      <div data-subpage className={`${styles["subpage"]} ${params.needsMobileView ? styles['mobile-subpage'] : ''}`}>
+        {SubViewNavigation(params)}
+        <div data-subpage-content className={`${styles["subpage-content"]} ${styles["research-content"]}`}>
+          <h1 className={styles["page-h1"]}>Research at MIT</h1>
+
+          <h2>Center for Bits and Atoms | MIT Media Lab</h2>
+          <h3>Visiting Student Researcher | January 2026 – Present</h3>
+          <p>Neil Gershenfeld's Research Group</p>
+
+          <p>My research at MIT's Center for Bits and Atoms (CBA) brings mechanical engineering, digital fabrication, robotics, and artificial intelligence together. I am interested in making physical systems more capable—and in helping intelligent systems understand and interact with the machines they control.</p>
+
+          <p>I first joined CBA through Neil Gershenfeld's <em>How to Make (Almost) Anything</em> course in fall 2025. The course connected mechanical design, electronics, computation, and fabrication, showing me how distinct disciplines can become part of one engineering process.</p>
+
+          <p>I subsequently joined CBA as an undergraduate researcher working with Quentin Bolsée. My research has progressed from novel motion architectures to methods that allow AI systems to discover how unfamiliar machines work.</p>
+
+          <h2>01 / CoreXYZ</h2>
+          <p><em>Novel motion architectures for digital fabrication</em></p>
+
+          <figure className={styles["research-media"]}>
+            <img
+              src={getPublicPath('/images/Research/machine_front.jpg')}
+              alt="CoreXYZ motion platform prototype"
+            />
+            <figcaption>The CoreXYZ experimental motion platform.</figcaption>
+          </figure>
+
+          <p>
+            <a
+              href="https://core-xyz.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="system-button"
+              style={{ display: 'inline-block', marginTop: '0.25rem', padding: '10px 16px', fontWeight: 600 }}
+            >
+              Learn more about CoreXYZ
+            </a>
+          </p>
+
+          <p>
+            Much of my initial research at CBA focused on the development of CoreXYZ, a three-dimensional extension of the conventional CoreXY motion architecture commonly found in 3D printers and other digital fabrication machines.
+          </p>
+          <p>
+            Traditional CoreXY systems enable planar motion using two stationary motors and a coupled belt system. CoreXYZ extends this principle into three dimensions, enabling XYZ motion using three stationary motors.
+          </p>
+          <p>
+            By keeping the motors stationary, we aim to minimize moving mass and inertia, enabling faster and more responsive motion across all three axes. This is particularly interesting for applications that require frequent, precise movement along the Z-axis, which is traditionally much slower in many digital fabrication systems.
+          </p>
+
+          <h3>Design and development</h3>
+          <p>My work involved exploring the mechanical implementation of this architecture through iterative design, fabrication, assembly, and physical testing.</p>
+          <p>The project brought together several areas of engineering:</p>
+          <ul>
+            <li>Mechanical system design and CAD</li>
+            <li>Belt-driven motion architectures</li>
+            <li>Kinematics and motion transmission</li>
+            <li>Rapid prototyping and digital fabrication</li>
+            <li>End-effector integration</li>
+            <li>Experimental testing and design iteration</li>
+          </ul>
+          <p>A central consideration was how to develop a machine architecture that could support a range of fabrication processes rather than being optimized exclusively for 3D printing.</p>
+          <p>Potential applications include pick-and-place operations, material extrusion, pneumatic tooling, brush-based fabrication, and other processes that benefit from rapid three-dimensional positioning.</p>
+
+          <h3>Beyond single-purpose machines</h3>
+          <p>What particularly interested me about this project was the opportunity to reconsider how digital fabrication machines are designed in the first place. Many existing machines are built around a specific manufacturing process, even when their underlying motion requirements are relatively similar.</p>
+          <p>Developing more versatile motion systems opens up the possibility of creating machines that can accommodate different tools, processes, and applications without requiring an entirely new mechanical architecture.</p>
+          <p>This research also introduced me to a broader question that has become central to my current work: how can we make machines more adaptable, both mechanically and computationally?</p>
+
+          <h2>02 / Machines Learning Machines</h2>
+          <p><em>Autonomous discovery of machine kinematics through artificial intelligence</em></p>
+
+          <figure className={styles["research-media"]}>
+            <img
+              src={getPublicPath('/images/Research/MML1.png')}
+              alt="Machines Learning Machines experimental setup"
+            />
+            <figcaption>An experimental setup for autonomous machine kinematic discovery.</figcaption>
+          </figure>
+
+          <p>
+            <a
+              href="https://docs.google.com/presentation/d/12ILXFWwYrun_0rV_YwMpvTMwWeo7t7PwJmS9VpDM2I4/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="system-button"
+              style={{ display: 'inline-block', marginTop: '0.25rem', padding: '10px 16px', fontWeight: 600 }}
+            >
+              Learn more about Machines Learning Machines
+            </a>
+          </p>
+
+          <h3>Can a machine learn how it works?</h3>
+          <p>Most robots require engineers to encode their dimensions, joints, coordinate systems, and kinematic relationships directly into control software. Even small physical changes can require a new model.</p>
+
+          <p>My current research asks whether an AI agent could instead encounter an unfamiliar machine, observe its behavior, test its motors, and derive a usable kinematic model on its own.</p>
+
+          <h3>Experimental approach</h3>
+          <p>We are building physical test platforms where AI agents can inspect a machine, control its motors, and reason about the motion they observe. Our system combines computer vision, spatial reasoning, mechanical systems, and large language model-based agents.</p>
+
+          <p>We are testing a cycle of physical discovery:</p>
+          <ol>
+            <li><strong>Observe:</strong> Identify relevant features and machine structure.</li>
+            <li><strong>Experiment:</strong> Actuate motors and record the resulting motion.</li>
+            <li><strong>Measure:</strong> Estimate physical dimensions and spatial relationships through vision.</li>
+            <li><strong>Reason:</strong> Infer kinematic relationships from the observations.</li>
+            <li><strong>Model:</strong> Derive equations describing how the machine moves.</li>
+            <li><strong>Validate:</strong> Test the model, identify errors, and refine it.</li>
+          </ol>
+
+          <h3>Building machines for experimentation</h3>
+          <p>My role spans mechanical design and system integration. I build machines with different configurations—including a SCARA-style robotic arm—to test whether an agent's reasoning generalizes beyond a single architecture.</p>
+
+          <p>I work across fabrication, assembly, motor integration, visual tracking, experimental setup, and evaluation of agent behavior. Visual reference markers, including ScaleTags, help connect camera observations with measurable physical dimensions.</p>
+
+          <h3>Early experiments</h3>
+          <p>Our initial experiments have explored whether AI coding agents, including Claude Code, can combine computer vision tools with direct machine control to independently investigate mechanical systems.</p>
+          <p>Early testing has produced promising results, particularly in the agents' ability to use physical observations to reason about machine geometry and formulate kinematic relationships.</p>
+          <p>We are continuing to investigate the accuracy, reliability, and generalizability of this approach across different machine architectures.</p>
+
+          <h3>Why this matters</h3>
+          <p>Robotic systems today require substantial engineering effort to configure, program, calibrate, and integrate into new environments. Much of this work must be repeated whenever a machine's design or application changes.</p>
+          <p>If intelligent systems could independently discover the physical properties and capabilities of unfamiliar machines, it could fundamentally change how we develop and deploy robotic systems.</p>
+          <p>Potential implications include:</p>
+          <ul>
+            <li><strong>Autonomous calibration:</strong> Machines that can characterize and calibrate their own physical configurations.</li>
+            <li><strong>Rapid robotic integration:</strong> Reducing the engineering effort required to configure new hardware.</li>
+            <li><strong>Reconfigurable manufacturing:</strong> Machines that can adapt their control models when their physical structure changes.</li>
+            <li><strong>Modular robotics:</strong> Robotic systems that can recognize and incorporate new mechanical components.</li>
+            <li><strong>Accessible automation:</strong> Lowering the technical barriers to developing and operating custom machines.</li>
+          </ul>
+          <p>More broadly, this research explores what it means for artificial intelligence to develop an understanding of the physical systems through which it acts.</p>
+
+          <h2>Looking Forward</h2>
+          <p>Working at CBA has shaped how I think about the relationship between hardware and intelligence.</p>
+          <p>I am increasingly interested in developing robotic systems whose adaptability extends beyond the tasks they perform to the way they understand their own physical structure.</p>
+          <p>My background in mechanical design and fabrication allows me to approach these questions through physical experimentation. I enjoy building the machines themselves, developing the tools that allow intelligent systems to interact with them, and investigating what emerges when those systems are given the ability to experiment.</p>
+          <p>Ultimately, I am interested in the convergence of machine design, physical AI, and advanced manufacturing, particularly in how these fields can enable a new generation of adaptable, autonomous physical systems.</p>
+
+          <Contact manager={params.manager} language={params.language} />
+        </div>
+      </div>
+    </>
+  );
+}
 
 
 function ProjectsSubView(params: SubViewParams) {
@@ -432,6 +580,7 @@ function RenderSubView(view: SubView, params: SubViewParams, animatronicHeadVers
     case 'about': return AboutSubView(params);
     case 'experience': return ExperienceSubView(params);
     case 'projects': return ProjectsSubView(params);
+    case 'research': return ResearchSubView(params);
     case 'project-animatronic-head': return ProjectAnimatronicHead(params, animatronicHeadVersion, setAnimatronicHeadVersion);
     case 'project-record-player': return ProjectWoodenRecordPlayer(params);
     case 'project-flame-thrower': return ProjectFlameThrowerGlove(params);
